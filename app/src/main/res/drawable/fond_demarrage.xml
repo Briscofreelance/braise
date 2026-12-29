@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Écran de démarrage avant Android 12 : fond nuit, flamme et nom. Dès Android 12, c'est values-v31. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/nuit" />
+    <item android:width="288dp" android:height="288dp" android:gravity="center">
+        <bitmap android:src="@drawable/splash_icone" android:gravity="fill" />
+    </item>
+</layer-list>

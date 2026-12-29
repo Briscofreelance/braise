@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Braise</string>
+    <string name="widget_description">Score du jour, séance et eau</string>
+</resources>

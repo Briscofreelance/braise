@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.Braise" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@drawable/fond_demarrage</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+</resources>
