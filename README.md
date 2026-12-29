@@ -27,6 +27,7 @@ C'est un journal de suivi, pas un avis médical.
 - Vibration : fin du repos.
 - Démarrage de l'appareil : reprogrammer les rappels après un redémarrage.
 - Health Connect, en lecture seule et facultatif : pas et sommeil.
+- Garder l'appareil éveillé, état du réseau, service au premier plan : ajoutées automatiquement par la bibliothèque Android des tâches en arrière-plan (WorkManager), utilisée par le widget. Elles ne donnent pas accès à Internet.
 
 Pas d'Internet.
 
