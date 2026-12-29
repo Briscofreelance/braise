@@ -46,11 +46,12 @@ class ReglesTest {
         for (m in listOf(emptyList(), Materiel.entries.toList())) {
             val permis = Programme.materielPossible(Profil(materiel = m))
             val vus = mutableSetOf<String>()
-            for (jours in 2..6) for (pompes in listOf(0, 12, 45, 80)) for (progresse in listOf(true, false)) {
+            // Plafond : on réussit tant que le niveau est en dessous, puis on stagne. 0 = ne progresse jamais, 7 = progresse toujours.
+            for (jours in 2..6) for (pompes in listOf(0, 12, 45, 80)) for (plafond in listOf(0, 3, 5, 7)) {
                 var d = Donnees(profil = Profil(joursParSemaine = jours, pompesMax = pompes, dureeMinutes = 60, materiel = m), debut = "2026-12-28")
                 for (j in 0L..363L) for (e in Programme.seanceDuJour(d, tous, lundi.plusDays(j))?.exercices.orEmpty()) {
                     vus += e.exercice.id
-                    d = d.copy(progressions = Programme.apresSeance(e.exercice, List(3) { if (progresse) e.exercice.repsMax else e.exercice.repsMin }, d.progressions, tous, permis))
+                    d = d.copy(progressions = Programme.apresSeance(e.exercice, List(3) { if (e.exercice.niveau < plafond) e.exercice.repsMax else e.exercice.repsMin }, d.progressions, tous, permis))
                 }
             }
             val oublies = tous.filter { it.force && it.faisableAvec(permis) && it.id !in vus }

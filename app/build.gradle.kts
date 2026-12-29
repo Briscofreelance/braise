@@ -14,9 +14,11 @@ android {
         applicationId = "app.braise"
         minSdk = 31
         targetSdk = 36
-        versionCode = 2
-        versionName = "0.2"
+        versionCode = 3
+        versionName = "1.0"
     }
+    // Clé de publication : seulement si signature.properties est à la racine (jamais versionné).
+    // Sinon, clé de développement de ce PC (usage personnel).
     val signature = rootProject.file("signature.properties")
     if (signature.exists()) {
         val p = Properties().apply { signature.inputStream().use { load(it) } }
@@ -28,9 +30,9 @@ android {
         }
     }
     buildTypes { release {
-        isMinifyEnabled = false
-        signingConfig = signingConfigs.findByName("publication") ?: signingConfigs.getByName("debug")
-    } }
+            isMinifyEnabled = false
+            signingConfig = signingConfigs.findByName("publication") ?: signingConfigs.getByName("debug")
+        } }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17

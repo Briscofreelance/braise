@@ -1,6 +1,6 @@
 # Braise
 
-Appli Android de musculation **au poids du corps**. Les muscles travaillés rougeoient sur un mannequin, puis refroidissent en 72 h.
+Appli Android de musculation **au poids du corps ou avec un petit matériel** (chaise, barre de traction, haltères, kettlebell, élastique…). Les muscles travaillés rougeoient sur un mannequin, puis refroidissent en 72 h.
 
 **Gratuite, sans abonnement, sans publicité, sans compte.** Aucune permission Internet : tes données restent sur ton téléphone.
 
@@ -9,15 +9,26 @@ Appli Android de musculation **au poids du corps**. Les muscles travaillés roug
 2. Télécharge `Braise.apk`, ouvre-le et autorise l'installation depuis cette source si Android le demande.
 
 ## Fonctions
-- 6 questions au départ, programme adapté (jours par semaine, objectif, niveau, matériel, durée).
-- Séance en plein écran, minuteur de repos avec vibration, progression automatique.
+- 6 questions au départ, programme adapté (jours par semaine, objectif, niveau, matériel, durée). Tu coches le matériel que tu as : rien, une chaise, une barre de traction, des haltères…
+- 350 exercices en français, dont 291 avec une démonstration 3D animée (muscles travaillés en rouge).
+- Séance en plein écran, minuteur de repos avec vibration, progression automatique vers des variantes plus dures.
+- Échauffement guidé et une liste de cardio et d'étirements à faire à part.
 - Score sur 100 et série de jours consécutifs.
 - Suivi du quotidien : eau, protéines (objectif selon le poids), sommeil, pas, calories en option.
 - Muscles de la semaine et récupération, vue de face et de dos.
-- Corps : poids, mensurations, courbes.
-- Illustrations d'exercices et démonstrations 3D, widget, rappel de séance, sauvegarde et restauration.
+- Corps : poids, mensurations, courbes, photos avant / après gardées sur le téléphone.
+- Widget, rappel de séance, sauvegarde et restauration.
 
 C'est un journal de suivi, pas un avis médical.
+
+## Autorisations
+- Notifications : fin du repos et rappel de séance.
+- Alarmes exactes : rappel à l'heure choisie.
+- Vibration : fin du repos.
+- Démarrage de l'appareil : reprogrammer les rappels après un redémarrage.
+- Health Connect, en lecture seule et facultatif : pas et sommeil.
+
+Pas d'Internet.
 
 ## Compiler
 Android Studio (JDK 17 ou plus) ou en ligne de commande :
@@ -26,7 +37,7 @@ Android Studio (JDK 17 ou plus) ou en ligne de commande :
 ./gradlew assembleDebug
 ```
 
-Pour une version signée, crée un fichier `signature.properties` (ignoré par git) :
+Pour une version signée, crée un fichier `signature.properties` à la racine (ignoré par git) :
 
 ```
 storeFile=chemin/vers/ta-cle.jks

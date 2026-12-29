@@ -82,7 +82,10 @@ import kotlinx.coroutines.delay
 
 private val DATE = DateTimeFormatter.ofPattern("EEEE d MMMM", Locale.FRENCH)
 
-enum class Fiche { SCORE, EAU, SOMMEIL, PROTEINES, PAS, SEANCES, ECHAUFFEMENT }
+enum class Fiche { SCORE, EAU, SOMMEIL, PROTEINES, PAS, SEANCES }
+
+/** Échauffement de 6 minutes : cinq exercices du catalogue, avec leur durée. */
+private val ECHAUFFEMENT = listOf("marche_sur_place" to "1 min 30", "cercles_bras" to "1 min", "squat_debout" to "1 min", "rotation_quatre_pattes" to "1 min 30", "balancier_jambe" to "1 min")
 
 fun duree(minutes: Int): String = "%d h %02d".format(minutes / 60, minutes % 60)
 fun milliers(n: Int): String = "%,d".format(Locale.FRENCH, n)
@@ -209,6 +212,8 @@ fun EcranSeance(etat: EtatAppli, donnees: Donnees, fermer: () -> Unit) {
     val actif = exerciceActif(seance, journee)
     var fiche by remember { mutableStateOf<Fiche?>(null) }
     var detail by remember { mutableStateOf<Exercice?>(null) }
+    var echauffement by remember { mutableStateOf(false) }
+    var etirements by remember { mutableStateOf(false) }
 
     // L'écran reste allumé du début à la fin de la séance (et pendant un repos lancé).
     val activite = LocalActivity.current
@@ -232,7 +237,8 @@ fun EcranSeance(etat: EtatAppli, donnees: Donnees, fermer: () -> Unit) {
             Lien("Retour", fermer)
             Spacer(Modifier.weight(1f))
             if (journee.series.isNotEmpty()) Lien("Annuler la série", etat::annulerDerniereSerie) else {
-                Lien("M'échauffer") { fiche = Fiche.ECHAUFFEMENT }
+                Lien("M'échauffer") { echauffement = true }
+                Lien("Étirer") { etirements = true }
                 Lien("Changer") { fiche = Fiche.SEANCES }
             }
         }
@@ -258,6 +264,18 @@ fun EcranSeance(etat: EtatAppli, donnees: Donnees, fermer: () -> Unit) {
         }
     }
     fiche?.let { FicheHabitude(it, etat, donnees, journee, etat.objectifProteines(donnees)) { fiche = null } }
+    if (echauffement) FicheMouvements(
+        "Échauffement, 6 minutes",
+        "Ne compte pas comme série. Commence ensuite par une série facile du premier exercice.",
+        ECHAUFFEMENT.mapNotNull { (id, duree) -> etat.catalogue.parId[id]?.let { it to duree } },
+        { echauffement = false },
+    ) { echauffement = false; detail = it }
+    if (etirements) FicheMouvements(
+        "Cardio et étirements",
+        "Hors programme de force : à faire à part, quand tu veux.",
+        etat.catalogue.exercices.filter { !it.force }.sortedWith(compareBy({ it.chaine }, { it.niveau })).map { it to if (it.chaine == "cardio") "Cardio" else "Mobilité" },
+        { etirements = false },
+    ) { etirements = false; detail = it }
     detail?.let { FicheExercice(it, etat, donnees, seance, journee) { detail = null } }
 }
 

@@ -180,20 +180,18 @@ fun FicheHabitude(fiche: Fiche, etat: EtatAppli, donnees: Donnees, journee: Jour
                 Note("Pour les avoir tout seuls : Réglages, Pas automatiques.")
             }
         }
-        Fiche.ECHAUFFEMENT -> FicheBas("Échauffement, 6 minutes", fermer) {
-            listOf(
-                "1 min 30 : marche sur place, genoux de plus en plus hauts.",
-                "1 min : grands cercles d'épaules, puis poignets dans les deux sens.",
-                "1 min : squats lents, sans descendre à fond.",
-                "1 min : pompes contre un mur, sans forcer.",
-                "1 min 30 : à quatre pattes, tends bras et jambe opposés, en alternant.",
-            ).forEach { Text(it, color = Braise.Blanc) }
-            Note("Commence ensuite par une série facile du premier exercice. Elle ne compte pas.")
-            BoutonPrincipal("Je suis chaud", fermer, Modifier.fillMaxWidth())
-        }
         Fiche.SEANCES -> FicheBas("Choisir une séance", fermer) {
             Programme.titres.forEach { (id, nom) -> Choix(nom, false, { etat.choisirSeance(id); fermer() }, Modifier.fillMaxWidth()) }
         }
+    }
+}
+
+/** Liste d'exercices (échauffement, étirements) : chaque ligne ouvre la fiche de l'exercice. */
+@Composable
+fun FicheMouvements(titre: String, note: String, exercices: List<Pair<Exercice, String>>, fermer: () -> Unit, ouvrir: (Exercice) -> Unit) {
+    FicheBas(titre, fermer) {
+        Note(note)
+        exercices.forEach { (e, detail) -> Choix(e.nom, false, { ouvrir(e) }, Modifier.fillMaxWidth(), detail) }
     }
 }
 
