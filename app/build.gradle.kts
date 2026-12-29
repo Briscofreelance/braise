@@ -14,8 +14,8 @@ android {
         applicationId = "app.braise"
         minSdk = 31
         targetSdk = 36
-        versionCode = 3
-        versionName = "1.0"
+        versionCode = 4
+        versionName = "1.1"
     }
     // Clé de publication : seulement si signature.properties est à la racine (jamais versionné).
     // Sinon, clé de développement de ce PC (usage personnel).

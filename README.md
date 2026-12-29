@@ -18,6 +18,7 @@ Appli Android de musculation **au poids du corps ou avec un petit matériel** (c
 - Muscles de la semaine et récupération, vue de face et de dos.
 - Corps : poids, mensurations, courbes, photos avant / après gardées sur le téléphone.
 - Widget, rappel de séance, sauvegarde et restauration.
+- Remise à zéro de l'appli en une touche, dans les réglages (avec confirmation).
 
 C'est un journal de suivi, pas un avis médical.
 
@@ -48,6 +49,9 @@ keyPassword=...
 ```
 
 puis `./gradlew assembleRelease`.
+
+## Contact
+Créé avec ❤️ par Brisco Webdesign : [contact@briscowebdesign.fr](mailto:contact@briscowebdesign.fr)
 
 ## Licence
 Code : MIT (`LICENSE`). Crédits et licences tierces : `NOTICE.md`.

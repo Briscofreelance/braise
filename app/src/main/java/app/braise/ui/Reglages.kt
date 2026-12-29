@@ -1,10 +1,20 @@
 package app.braise.ui
 
 import android.Manifest
+import android.content.Intent
+import android.net.Uri
+import android.widget.Toast
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.withStyle
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -43,6 +53,7 @@ fun EcranReglages(etat: EtatAppli, donnees: Donnees, fermer: () -> Unit) {
     val contexte = LocalContext.current
     val r = donnees.reglages
     var programme by remember { mutableStateOf(false) }
+    var aEffacer by remember { mutableStateOf(false) }
     var aRestaurer by remember { mutableStateOf<android.net.Uri?>(null) }
     val exporter = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { it?.let(etat::exporter) }
     val importer = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { aRestaurer = it }
@@ -93,8 +104,18 @@ fun EcranReglages(etat: EtatAppli, donnees: Donnees, fermer: () -> Unit) {
         Rubrique("Mes données")
         Choix("Enregistrer une sauvegarde", false, { exporter.launch("braise-${LocalDate.now()}.json") }, Modifier.fillMaxWidth(), "Fichier à garder où tu veux, sans les photos")
         Choix("Restaurer une sauvegarde", false, { importer.launch(arrayOf("application/json", "text/*", "application/octet-stream")) }, Modifier.fillMaxWidth())
+        Choix("Remettre l'appli à zéro", false, { aEffacer = true }, Modifier.fillMaxWidth(), "Efface le programme, les séances, les mesures et les photos")
         Note("Aucun compte, aucune pub, aucun accès à Internet. Si tu désinstalles l'appli, tout est effacé : pense à la sauvegarde.")
         Note("C'est un journal, pas un médecin.")
+        Signature()
+    }
+    if (aEffacer) {
+        AlertDialog(
+            { aEffacer = false }, { TextButton({ aEffacer = false; etat.toutEffacer(); fermer() }) { Text("Tout effacer", color = Braise.Rouge) } },
+            dismissButton = { TextButton({ aEffacer = false }) { Text("Annuler") } },
+            title = { Text("Tout effacer ?") },
+            text = { Text("Ton programme, tes séances, tes mesures, tes photos et tes réglages seront effacés de ce téléphone. C'est définitif. Si tu veux pouvoir revenir en arrière, enregistre d'abord une sauvegarde.") },
+        )
     }
     aRestaurer?.let { uri ->
         AlertDialog(
@@ -102,6 +123,31 @@ fun EcranReglages(etat: EtatAppli, donnees: Donnees, fermer: () -> Unit) {
             dismissButton = { TextButton({ aRestaurer = null }) { Text("Annuler") } },
             title = { Text("Remplacer tes données ?") }, text = { Text("Tout ce qui est dans l'appli sera remplacé par le contenu de la sauvegarde.") },
         )
+    }
+}
+
+/** Signature de l'auteur : touche pour lui écrire. */
+@Composable
+private fun Signature() {
+    val contexte = LocalContext.current
+    val adresse = "contact@briscowebdesign.fr"
+    Column(
+        Modifier.fillMaxWidth().padding(top = 18.dp, bottom = 12.dp).clip(RoundedCornerShape(12.dp))
+            .clickable(role = Role.Button, onClickLabel = "Écrire à Brisco Webdesign") {
+                runCatching { contexte.startActivity(Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:$adresse")).putExtra(Intent.EXTRA_SUBJECT, "Braise")) }
+                    .onFailure { Toast.makeText(contexte, adresse, Toast.LENGTH_LONG).show() }
+            }.padding(8.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Text(
+            buildAnnotatedString {
+                append("Créé avec ")
+                withStyle(SpanStyle(color = Color(0xFFE53935))) { append("\u2764\uFE0F") }
+                append(" par Brisco Webdesign")
+            },
+            color = Braise.Blanc, style = MaterialTheme.typography.bodyLarge,
+        )
+        Text(adresse, color = Braise.Ambre, style = MaterialTheme.typography.bodyMedium, textDecoration = TextDecoration.Underline)
     }
 }
 

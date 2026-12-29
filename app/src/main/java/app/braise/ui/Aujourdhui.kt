@@ -29,6 +29,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -124,7 +125,7 @@ fun EcranAujourdhui(etat: EtatAppli, donnees: Donnees, ouvrirSeance: () -> Unit,
                     Text(jour.format(DATE).replaceFirstChar { it.uppercase() }, color = Braise.Blanc, style = MaterialTheme.typography.bodyMedium)
                     Text(if (seance?.allegee == true) "Semaine $semaine, allégée" else "Semaine $semaine", color = Braise.BlancDoux, style = MaterialTheme.typography.bodyMedium)
                 }
-                BoutonRond("Réglages", ouvrirReglages, taille = 48.dp) { Text("•••", color = Braise.Blanc, fontSize = 13.sp) }
+                BoutonRond("Réglages", ouvrirReglages, taille = 48.dp) { Icon(painterResource(R.drawable.ic_reglages), null, Modifier.size(26.dp), tint = Braise.Blanc) }
             }
             Column(
                 Modifier.clickable(remember { MutableInteractionSource() }, null, role = Role.Button) { fiche = Fiche.SCORE }

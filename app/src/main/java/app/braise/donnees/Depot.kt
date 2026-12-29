@@ -51,6 +51,9 @@ class Depot private constructor(private val fichier: AtomicFile) {
 
     fun exporter(): String = joli.encodeToString(Donnees.serializer(), _donnees.value)
 
+    /** Remise à zéro : l'appli repart comme à la première ouverture. */
+    fun toutEffacer() = modifier { Donnees() }
+
     /** Remplace tout par une sauvegarde ; lève une exception si le fichier n'est pas valide. */
     fun importer(texte: String) {
         val lues = json.decodeFromString(Donnees.serializer(), texte)

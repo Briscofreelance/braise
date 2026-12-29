@@ -207,6 +207,16 @@ class EtatAppli(application: Application) : AndroidViewModel(application) {
         _message.value = if (ok) "Données restaurées." else "Ce fichier n'est pas une sauvegarde Braise."
     }
 
+    /** Efface tout : données, photos, rappels. Les sauvegardes enregistrées par l'utilisateur ne sont pas touchées. */
+    fun toutEffacer() {
+        arreterRepos()
+        depot.toutEffacer()
+        Rappels.programmer(getApplication(), Reglages())
+        dossierPhotos().deleteRecursively()
+        rafraichirWidget()
+        _message.value = "Appli remise à zéro."
+    }
+
     fun santeAutorisee(accordee: Boolean) {
         changerReglages { it.copy(healthConnect = accordee) }
         if (accordee) lireSante() else _message.value = "Accès aux pas refusé. Tu peux les saisir à la main."
